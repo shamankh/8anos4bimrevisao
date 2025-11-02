@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards 4º Bimestre - Geografia 8º Ano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .flashcard-container {
+            perspective: 1000px;
+        }
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        .flashcard.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .flashcard-front {
+            background-color: #ffffff;
+            color: #1f2937;
+        }
+        .flashcard-back {
+            background-color: #f3f4f6;
+            color: #111827;
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div class="w-full max-w-2xl mx-auto">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 text-center mb-2">Flashcards 4º Bimestre - Geografia 8º Ano</h1>
+        <p class="text-gray-600 text-center mb-2">Clique no card para ver a resposta. Use os botões para navegar.</p>
+        <p class="text-sm text-gray-500 text-center mb-6">Produzido por - <a href="https://www.youtube.com/@razoesfilosoficas" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">www.youtube.com/@razoesfilosoficas</a></p>
+
+
+        <div id="game-container">
+            <div class="flashcard-container w-full h-80 md:h-96" onclick="flipCard()">
+                <div class="flashcard" id="flashcard">
+                    <div class="flashcard-face flashcard-front">
+                        <p id="question" class="text-xl md:text-2xl font-semibold"></p>
+                    </div>
+                    <div class="flashcard-face flashcard-back">
+                        <p id="answer" class="text-lg md:text-xl"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center mt-6">
+                 <div id="controls-container" class="flex items-center space-x-4">
+                    <p id="counter" class="text-lg font-semibold text-gray-700 w-28"></p>
+                    <div class="flex items-center space-x-2">
+                        <button id="decrease-font" class="bg-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center text-2xl font-bold text-gray-700 hover:bg-gray-200 transition-colors">-</button>
+                        <button id="increase-font" class="bg-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center text-xl font-bold text-gray-700 hover:bg-gray-200 transition-colors">+</button>
+                    </div>
+                </div>
+                <div id="all-correct-message" class="hidden text-center">
+                     <p class="text-2xl font-bold text-green-600">Parabéns, você memorizou tudo!</p>
+                     <button id="restart-button" class="mt-4 bg-blue-600 text-white font-bold py-2 px-6 rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-300">Recomeçar</button>
+                </div>
+            </div>
+
+            <div id="navigation-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+                <button id="prev-button" class="bg-white text-gray-800 font-bold py-3 px-4 rounded-lg shadow-md hover:bg-gray-200 transition-colors duration-300 col-span-1">Anterior</button>
+                <button id="random-button" class="bg-purple-600 text-white font-bold py-3 px-4 rounded-lg shadow-md hover:bg-purple-700 transition-colors duration-300 col-span-2 sm:col-span-1">Aleatório</button>
+                <button id="correct-button" class="bg-green-500 text-white font-bold py-3 px-4 rounded-lg shadow-md hover:bg-green-600 transition-colors duration-300 col-span-2 sm:col-span-1">Acertei!</button>
+                <button id="next-button" class="bg-white text-gray-800 font-bold py-3 px-4 rounded-lg shadow-md hover:bg-gray-200 transition-colors duration-300 col-span-1">Próximo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const flashcardsData = [
+            { "question": "(Aula 1) O que é o processo de urbanização?", "answer": "É o fenômeno caracterizado pelo maior crescimento da população urbana em relação à população rural." },
+            { "question": "(Aula 1) Qual é uma característica marcante da urbanização na América Latina em comparação com a de países desenvolvidos?", "answer": "A urbanização na América Latina ocorreu de forma tardia, mas avançou rapidamente nas últimas décadas." },
+            { "question": "(Aula 1) Segundo a classificação GaWC, cidades como São Paulo e Cidade do México, que exercem maior influência econômica global, são classificadas como cidades __.", "answer": "Alfa" },
+            { "question": "(Aula 1) Cite um problema urbano comum nas grandes cidades latino-americanas decorrente do crescimento acelerado.", "answer": "Problemas de mobilidade urbana, como congestionamentos e transporte público superlotado e ineficiente." },
+            { "question": "(Aula 2) A urbanização na África, no período pós-independência, foi marcada por uma rápida expansão urbana sem __, resultando em crescimento desordenado.", "answer": "planejamento adequado" },
+            { "question": "(Aula 2) O que a ONU define como uma megacidade?", "answer": "Uma cidade com mais de 10 milhões de habitantes." },
+            { "question": "(Aula 2) Qual é um dos principais desafios de infraestrutura enfrentado pela maioria das cidades africanas?", "answer": "A precariedade no abastecimento de água potável e na rede de coleta de esgoto e resíduos sólidos." },
+            { "question": "(Aula 3) O que é segregação socioespacial?", "answer": "É a separação de diferentes grupos sociais em espaços distintos da cidade, resultando em desigualdade no acesso a serviços e oportunidades." },
+            { "question": "(Aula 3) De que forma a segregação socioespacial agrava os impactos de eventos climáticos extremos?", "answer": "Aumenta a vulnerabilidade de populações que vivem em áreas de risco e com infraestrutura precária, como encostas e várzeas." },
+            { "question": "(Aula 3) O processo de valorização de áreas urbanas centrais, que resulta na expulsão de moradores de baixa renda, é chamado de __.", "answer": "gentrificação" },
+            { "question": "(Aula 4) O que o conceito de mobilidade urbana abrange além do transporte?", "answer": "Abrange também o acesso a serviços, empregos e espaços públicos." },
+            { "question": "(Aula 4) Qual solução inovadora de transporte público, que utiliza vias exclusivas, foi implementada em Curitiba (Brasil)?", "answer": "O sistema BRT (Bus Rapid Transit)." },
+            { "question": "(Aula 4) O Metrocable de Medellín, na Colômbia, é um exemplo de solução de mobilidade que beneficiou principalmente qual tipo de área?", "answer": "Áreas periféricas de baixa renda, melhorando o acesso e reduzindo a marginalidade." },
+            { "question": "(Aula 5) Qual estilo artístico, caracterizado pela espontaneidade e produção de artistas autodidatas, foi sugerido para representar os problemas urbanos?", "answer": "Arte naïf." },
+            { "question": "(Aula 6) O que é o déficit habitacional quantitativo?", "answer": "É a falta de moradias em número suficiente para atender a toda a população." },
+            { "question": "(Aula 6) Qual é a diferença entre o déficit habitacional quantitativo e o qualitativo?", "answer": "O quantitativo é a falta de moradias, enquanto o qualitativo refere-se a moradias existentes em condições inadequadas (sem saneamento, superlotação, etc.)." },
+            { "question": "(Aula 6) A especulação imobiliária e os salários baixos são consideradas causas de qual problema urbano?", "answer": "Do déficit habitacional." },
+            { "question": "(Aula 7) Qual é o principal objetivo do planejamento urbano?", "answer": "Melhorar a qualidade de vida da população e tornar as cidades mais sustentáveis, eficientes e inclusivas." },
+            { "question": "(Aula 7) Qual é o nome da lei municipal que estabelece as diretrizes para o crescimento ordenado da cidade no Brasil?", "answer": "Plano Diretor." },
+            { "question": "(Aula 7) O conceito de Cidades Inteligentes (Smart Cities) integra __ e sustentabilidade para melhorar a gestão urbana.", "answer": "tecnologia" },
+            { "question": "(Aula 8) Qual é a diferença entre biodiversidade e geodiversidade?", "answer": "Biodiversidade é a variedade de formas de vida, enquanto geodiversidade é a variedade de elementos geológicos como rochas, solos e relevos." },
+            { "question": "(Aula 8) O que é um \"hotspot de biodiversidade\"?", "answer": "É uma região que concentra um grande número de espécies raras e ameaçadas de extinção." },
+            { "question": "(Aula 8) A Mata Atlântica (Brasil), os Andes Tropicais e a Floresta da Guiné (África) são exemplos de __.", "answer": "hotspots de biodiversidade" },
+            { "question": "(Aula 9) Qual recurso mineral tem o Chile como seu maior produtor mundial?", "answer": "O cobre." },
+            { "question": "(Aula 9) O que é o Pré-Sal no Brasil?", "answer": "É uma área de grandes reservas de petróleo e gás natural localizada no mar territorial brasileiro." },
+            { "question": "(Aula 9) Por que a grande dependência da exportação de produtos primários (commodities) representa uma vulnerabilidade para as economias latino-americanas?", "answer": "Porque os preços desses produtos são voláteis e influenciados por fatores externos que os países da região não controlam." },
+            { "question": "(Aula 10) Qual é o paradoxo relacionado aos recursos naturais na África?", "answer": "Apesar de o continente ser rico em recursos naturais, grande parte de sua população vive abaixo da linha da pobreza." },
+            { "question": "(Aula 10) O que são os \"diamantes de sangue\"?", "answer": "São diamantes extraídos em zonas de guerra, cujo comércio ilegal é usado para financiar conflitos armados." },
+            { "question": "(Aula 10) Qual é o principal impacto ambiental da exploração inadequada de madeira, mineração e agropecuária na Bacia do Congo?", "answer": "O desmatamento, que causa perda de biodiversidade, mudanças climáticas e deslocamento de comunidades." },
+            { "question": "(Aula 11) Qual foi uma das principais consequências socioambientais do rompimento da barragem de Brumadinho (2019) no Brasil?", "answer": "A contaminação do Rio Paraopeba, além da perda de vidas humanas e destruição de ecossistemas." },
+            { "question": "(Aula 11) A exploração de petróleo no Delta do Níger (Nigéria) por empresas multinacionais é frequentemente associada a que tipo de problema ambiental?", "answer": "Poluição e degradação ambiental, como derramamentos de óleo que afetam ecossistemas e comunidades locais." },
+            { "question": "(Aula 12) O que é a geopolítica das águas?", "answer": "Refere-se à influência da disponibilidade e controle de recursos hídricos sobre decisões políticas e econômicas, podendo gerar conflitos ou cooperação." },
+            { "question": "(Aula 12) A construção da Grande Barragem da Renascença (GERD) no Nilo Azul pela Etiópia gerou tensões com quais países?", "answer": "Com o Egito e o Sudão, que temem a redução da vazão do rio Nilo." },
+            { "question": "(Aula 12) O Sistema Aquífero Guarani, compartilhado por Brasil, Argentina, Paraguai e Uruguai, é um exemplo de __ internacional sobre recursos hídricos.", "answer": "cooperação" },
+            { "question": "(Aula 13) O que é a transição energética?", "answer": "É o processo de mudança da produção e consumo de energia de fontes não renováveis (fósseis) para fontes mais limpas e sustentáveis (renováveis)." },
+            { "question": "(Aula 13) A matriz energética da América Latina é considerada a mais limpa do mundo, com grande participação de qual fonte de energia renovável?", "answer": "Energia hidrelétrica, correspondendo a 45% da eletricidade vinda de fontes limpas." },
+            { "question": "(Aula 13) A represa binacional de Itaipu, que colabora na geração de energia, é um exemplo de integração energética entre quais países?", "answer": "Brasil e Paraguai." },
+            { "question": "(Aula 14) O que é a desertificação?", "answer": "É a degradação do solo em terras áridas, semiáridas e subúmidas secas, resultante de variações climáticas e atividades humanas." },
+            { "question": "(Aula 14) Cite um fator antrópico (causado pelo homem) que agrava a desertificação.", "answer": "Desmatamento, pastoreio excessivo ou práticas agrícolas inadequadas." },
+            { "question": "(Aula 14) O que é a iniciativa da \"Grande Muralha Verde\" na África?", "answer": "É um projeto liderado pela União Africana para restaurar terras degradadas na região do Sahel, combatendo a desertificação e criando empregos verdes." }
+        ];
+
+        let activeCards = [...flashcardsData];
+        let currentIndex = 0;
+        let fontSizeMultiplier = 1.0;
+        const FONT_STEP = 0.1;
+        const MIN_FONT_MULTIPLIER = 0.5;
+
+        const flashcard = document.getElementById('flashcard');
+        const questionEl = document.getElementById('question');
+        const answerEl = document.getElementById('answer');
+        const counterEl = document.getElementById('counter');
+        const prevButton = document.getElementById('prev-button');
+        const nextButton = document.getElementById('next-button');
+        const randomButton = document.getElementById('random-button');
+        const correctButton = document.getElementById('correct-button');
+        const allCorrectMessage = document.getElementById('all-correct-message');
+        const navigationButtons = document.getElementById('navigation-buttons');
+        const restartButton = document.getElementById('restart-button');
+        const increaseFontButton = document.getElementById('increase-font');
+        const decreaseFontButton = document.getElementById('decrease-font');
+        const controlsContainer = document.getElementById('controls-container');
+
+        function applyFontSize() {
+            const baseQuestionSize = window.innerWidth < 768 ? 1.25 : 1.5; // Corresponds to text-xl and md:text-2xl
+            const baseAnswerSize = window.innerWidth < 768 ? 1.125 : 1.25; // Corresponds to text-lg and md:text-xl
+            questionEl.style.fontSize = `${baseQuestionSize * fontSizeMultiplier}rem`;
+            answerEl.style.fontSize = `${baseAnswerSize * fontSizeMultiplier}rem`;
+        }
+
+        function updateCard() {
+            flashcard.classList.remove('is-flipped');
+            if (activeCards.length > 0) {
+                controlsContainer.classList.remove('hidden');
+                questionEl.textContent = activeCards[currentIndex].question;
+                answerEl.textContent = activeCards[currentIndex].answer;
+                counterEl.textContent = `Card ${currentIndex + 1} de ${activeCards.length}`;
+            } else {
+                questionEl.textContent = 'Parabéns!';
+                answerEl.textContent = 'Você respondeu todas as perguntas corretamente!';
+                counterEl.textContent = '';
+                navigationButtons.classList.add('hidden');
+                controlsContainer.classList.add('hidden');
+                allCorrectMessage.classList.remove('hidden');
+            }
+        }
+
+        function flipCard() {
+            if (activeCards.length > 0) {
+                flashcard.classList.toggle('is-flipped');
+            }
+        }
+
+        prevButton.addEventListener('click', () => {
+            if (activeCards.length > 0) {
+                currentIndex = (currentIndex - 1 + activeCards.length) % activeCards.length;
+                updateCard();
+            }
+        });
+
+        nextButton.addEventListener('click', () => {
+            if (activeCards.length > 0) {
+                currentIndex = (currentIndex + 1) % activeCards.length;
+                updateCard();
+            }
+        });
+
+        randomButton.addEventListener('click', () => {
+            if (activeCards.length > 0) {
+                let newIndex;
+                do {
+                    newIndex = Math.floor(Math.random() * activeCards.length);
+                } while (activeCards.length > 1 && newIndex === currentIndex);
+                currentIndex = newIndex;
+                updateCard();
+            }
+        });
+
+        correctButton.addEventListener('click', () => {
+            if (activeCards.length > 0) {
+                activeCards.splice(currentIndex, 1);
+                if (currentIndex >= activeCards.length) {
+                    currentIndex = 0;
+                }
+                updateCard();
+            }
+        });
+
+        restartButton.addEventListener('click', () => {
+            activeCards = [...flashcardsData];
+            currentIndex = 0;
+            navigationButtons.classList.remove('hidden');
+            allCorrectMessage.classList.add('hidden');
+            updateCard();
+        });
+        
+        increaseFontButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            fontSizeMultiplier += FONT_STEP;
+            applyFontSize();
+        });
+
+        decreaseFontButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (fontSizeMultiplier > MIN_FONT_MULTIPLIER) {
+                fontSizeMultiplier -= FONT_STEP;
+                applyFontSize();
+            }
+        });
+
+        // Inicializa o primeiro card
+        updateCard();
+        applyFontSize();
+    </script>
+</body>
+</html>
